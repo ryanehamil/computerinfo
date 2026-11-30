@@ -4,9 +4,9 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "Fyne Cross - Build for Windows",
+            "label": "Wails - Build for Windows",
             "type": "shell",
-            "command": "fyne-cross windows",
+            "command": "wails build -clean",
             "group": {
                 "kind": "build",
                 "isDefault": true
@@ -17,22 +17,10 @@
             },
         },
         {
-            "label": "Go Build",
+            "label": "Wails - Dev",
             "type": "shell",
-            "command": "go build -o bin/",
-            "presentation": {
-                "reveal": "silent",
-                "clear": true
-            },
+            "command": "wails dev",
+            "isBackground": true,
         },
     ],
-    "inputs": [
-        {
-            "id": "appVersion",
-            "type": "promptString",
-            "description": "Application Version (X.Y.Z)",
-            "default": "1.1.0"
-            // type specific configuration attributes
-        }
-    ]
 }

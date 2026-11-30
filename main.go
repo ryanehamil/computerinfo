@@ -1,21 +1,32 @@
 package main
 
 import (
-	"fyne.io/fyne/v2"
-	"fyne.io/fyne/v2/app"
-	"github.com/ryanehamil/computerinfo/src/computerinfo"
-	"github.com/ryanehamil/computerinfo/src/utils"
+	"embed"
+	"log"
+
+	"github.com/wailsapp/wails/v2"
+	"github.com/wailsapp/wails/v2/pkg/options"
+	"github.com/wailsapp/wails/v2/pkg/options/assetserver"
 )
 
+//go:embed all:frontend/dist
+var assets embed.FS
+
 func main() {
-	App := app.New()
-	App.Settings().SetTheme(&utils.Theme{})
+	app := NewApp()
 
-	Window := App.NewWindow("Computer Info")
-
-	Window.Resize(fyne.NewSize(800, 200))
-
-	Window.SetContent(computerinfo.Container())
-
-	Window.ShowAndRun()
+	err := wails.Run(&options.App{
+		Title:     "Computer Info",
+		Width:     800,
+		Height:    340,
+		MinWidth:  400,
+		MinHeight: 200,
+		AssetServer: &assetserver.Options{
+			Assets: assets,
+		},
+		Bind: []interface{}{app},
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
 }

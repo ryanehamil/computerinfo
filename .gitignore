@@ -1,3 +1,5 @@
 bin/*
 *.exe
-fyne-cross/*
+build/bin/
+build/windows/
+frontend/wailsjs/

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "computerinfo",
+  "outputfilename": "computerinfo",
+  "frontend:install": "",
+  "frontend:build": "",
+  "frontend:dev:watcher": "",
+  "frontend:dev:serverUrl": "",
+  "wailsjsdir": "",
+  "author": {
+    "name": "ryanehamil"
+  },
+  "info": {
+    "companyName": "ryanehamil",
+    "productName": "Computer Info",
+    "productVersion": "2.0.0",
+    "comments": "Show computer name and IP addresses"
+  }
+}
