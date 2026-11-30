@@ -1,12 +1,16 @@
 name: Build and Release
 
 on:
-  # Pushing a tag like v2.0.0 builds the exe and attaches it to a GitHub release.
+  # Pushing a tag like v2.0.0 from git builds the exe and creates a pre-release for it.
   push:
     tags:
       - 'v*'
+  # Publishing a release (or pre-release) on GitHub's website builds the exe
+  # and attaches it to that release, keeping its pre-release setting.
+  release:
+    types: [published]
   # "Run workflow" on the Actions tab builds the exe without releasing,
-  # so you can download and test it first.
+  # so you can download it from the run page and test it first.
   workflow_dispatch:
 
 permissions:
@@ -41,8 +45,21 @@ jobs:
           if-no-files-found: error
 
       - name: Attach exe to release
-        if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v3
-        with:
-          files: build/bin/*.exe
-          fail_on_unmatched_files: true
+        if: github.event_name != 'workflow_dispatch'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          $exe = Get-ChildItem build/bin/*.exe | Select-Object -First 1
+          if (-not $exe) { throw "No exe was built" }
+          gh release view $env:TAG *> $null
+          if ($LASTEXITCODE -eq 0) {
+            # Release already exists (published on the website): add or replace the exe.
+            gh release upload $env:TAG $exe.FullName --clobber
+          } else {
+            # Tag pushed from git with no release yet: create one as a pre-release.
+            # Untick "Set as a pre-release" on GitHub when it's ready to be a full release.
+            gh release create $env:TAG $exe.FullName --verify-tag --generate-notes --prerelease
+          }
+          if ($LASTEXITCODE -ne 0) { throw "Attaching the exe to release $env:TAG failed" }
