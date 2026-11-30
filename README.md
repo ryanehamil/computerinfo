@@ -4,11 +4,27 @@ A simple application to display the local computer name and IP addresses
 
 ## Building
 
-Built with fyne package
+Built with [Wails](https://wails.io) (Go backend, plain HTML frontend, no Node.js needed).
+
+Install the Wails CLI once:
 
 ```
-fyne package --release
+go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.1
 ```
+
+Then build the Windows executable (output in `build/bin/`):
+
+```
+wails build
+```
+
+Or run with live reload while developing:
+
+```
+wails dev
+```
+
+Pushing a `v*` tag builds the executable in GitHub Actions and attaches it to a release.
 
 ## Usage
 
